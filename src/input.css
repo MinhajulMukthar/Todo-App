@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@layer components {
+  .filter {
+    @apply px-2 py-1 border-b-2 border-transparent cursor-pointer text-[#868e96] transition-all duration-200 hover:text-[#7749f8];
+  }
+
+  .filter.active {
+    @apply text-[#7749f8] border-b-[#7749f8] font-bold;
+  }
+
+  .todo-item {
+    @apply px-4 py-3 flex items-center transition-colors duration-200 hover:bg-[#f8f9fa];
+  }
+
+  .checkbox-container {
+    @apply mr-4;
+  }
+
+  .todo-checkbox {
+    @apply opacity-0 absolute;
+  }
+
+  .checkmark {
+    @apply inline-block h-[20px] w-[20px] border-2 border-[#dee2e6] cursor-pointer rounded-md transition-all duration-200 relative;
+  }
+
+  .todo-checkbox:checked + .checkmark {
+    @apply bg-[#40c057] border-[#40c057]
+    after:content-[""] after:absolute after:left-1.5 after:top-0.5 after:w-[5px] after:h-[10px] after:border-white after:border-r-2 after:border-b-2 after:rotate-45;
+  }
+
+  .todo-item-text {
+    @apply flex-1 text-lg transition-all duration-200;
+  }
+
+  .todo-item.completed .todo-item-text {
+    @apply line-through text-[#868e96];
+  }
+
+  .delete-btn {
+    @apply text-lg text-[#868e96] cursor-pointer  
+    transition-all duration-200 hover:text-[#fa5252];
+  }
+}

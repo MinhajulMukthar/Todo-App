@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="./output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body
+    class="min-h-dvh bg-[#f1f3f5] font-mono p-5 flex items-center justify-center text-[#212528]"
+  >
+    <div
+      class="app bg-white w-full max-w-lg rounded-xl shadow-lg overflow-hidden"
+    >
+      <header class="bg-[#7749f8] text-white p-5">
+        <h1 class="text-xl font-bold mb-1.5">
+          <i class="fas fa-check-circle"></i>
+          My Task
+        </h1>
+        <p class="text-sm opacity-90" id="date"></p>
+      </header>
+
+      <div
+        class="todo-input bg-[#f8f9fa] px-5 py-3 border-b-1 border-[#e9ecef] flex justify-center items-center gap-2.5"
+      >
+        <input
+          class="flex-1 px-5 py-3 border-2 border-[#dee2e6] transition-all duration-200 rounded-lg focus:outline-none focus:border-[#7749f8] focus:shadow-md"
+          type="text"
+          id="task-input"
+          placeholder="what do you needed to do "
+        />
+        <button
+          class="bg-[#7749f8] text-white h-[40px] w-[40px] rounded-md transition-colors duration-200 cursor-pointer hover:bg-[#9775fa]"
+          id="add-task"
+        >
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+
+      <div class="filters flex gap-4 px-5 py-3 border-b-1 border-[#e9ecef]">
+        <span class="filter active" data-filter="all">All</span>
+        <span class="filter" data-filter="active">Active</span>
+        <span class="filter" data-filter="completed">Completed</span>
+      </div>
+
+      <div class="todos-container py-4 px-0 max-h-[300px] overflow-y-auto">
+        <ul id="todos-list">
+          <!-- Here Inside we can have list of todos and I generated dynamically  -->
+          <!-- <li class="todo-item">
+            <label class="checkbox-container">
+              <input type="checkbox" class="todo-checkbox" />
+              <span class="checkmark"></span>
+            </label>
+            <span class="todo-item-text">Buy groceries</span>
+            <button class="delete-btn"><i class="fas fa-times"></i></button>
+          </li> -->
+        </ul>
+
+        <div
+          class="empty-state hidden flex flex-col justify-center items-center text-[#868e96] py-10"
+        >
+          <i class="fas fa-clipboard-list text-4xl mb-2.5 opacity-90"></i>
+          <p>No task here yet</p>
+        </div>
+      </div>
+
+      <footer
+        class="flex justify-between items-center px-5 py-3 border-t-2 border-[#e9ecef] text-sm bg-[#f8f9fa]"
+      >
+        <p class="text-[#868e96]" id="items-left">0 item left</p>
+        <button
+          class="text-[#868e96] cursor-pointer transition-all duration-200 hover:text-[#fa5252]"
+          id="clear-completed"
+        >
+          Clear completed
+        </button>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
